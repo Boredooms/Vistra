@@ -48,7 +48,7 @@ pnpm --filter @vistra/web dev                   # website + dashboard on :3000
 pnpm --filter @vistra/demo dev                  # Acme demo on :3001
 ```
 
-`apps/web/.env.local` needs `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_VISTRA_API_URL`,
+`apps/web/.env.local` needs a `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_VISTRA_API_URL`,
 `NEXT_PUBLIC_VISTRA_APP_ID`, `VISTRA_API_URL` and the website's server-only `VISTRA_API_KEY`.
 
 ## Verify
