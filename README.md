@@ -19,7 +19,7 @@ The specification lives in [`docs/`](docs/README.md). Current, evidence-backed s
 | `scripts/` | migrate, seed, checks, stress test |
 | `tests/e2e` | Playwright journeys (demo beats, dashboard flow) |
 
-## Architecture in one paragraph
+## Architecture in one paragraph:
 
 Each message is a LangGraph run (`apps/api/app/agent/graph.py`): plan, then answer / explain / guide, or propose an action,
 then approval (a durable `interrupt()` checkpointed to Postgres), execute, and verify. Models are LangChain chat models
@@ -29,7 +29,7 @@ Redis (Upstash) carries the ingestion queue, rate limits and locks. Clerk issues
 only ever holds 15 minute session tokens minted from your server with an API key. Agents are configurable and
 versioned per application from the dashboard (ADR-031).
 
-## Run locally
+## Run locally:
 
 Requirements: Python 3.12 + uv, Node 20.9+, pnpm 10. Secrets go in `.env` at the repo root (see `.env.example`;
 never commit it).
@@ -51,7 +51,7 @@ pnpm --filter @vistra/demo dev                  # Acme demo on :3001
 `apps/web/.env.local` needs a `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_VISTRA_API_URL`,
 `NEXT_PUBLIC_VISTRA_APP_ID`, `VISTRA_API_URL` and the website's server-only `VISTRA_API_KEY`.
 
-## Verify
+## Verify:
 
 ```bash
 cd apps/api
@@ -69,7 +69,7 @@ pnpm -r typecheck && pnpm --filter @boredooms/vistra-ghost-cursor test
 python docs/tools/validate-docs.py
 ```
 
-## Publish the SDK packages
+## Publish the SDK packages:
 
 The `vistra` npm org is owned by the publishing account. npm requires browser 2FA approval for each publish:
 
@@ -81,7 +81,7 @@ cd ../sdk-core && pnpm publish --access public --no-git-checks
 
 Set `NEXT_PUBLIC_NPM_PUBLISHED=1` on the website afterwards so the Packages page links to npm.
 
-## Deploy
+## Deploy:
 
 API: Render, Docker (`apps/api/Dockerfile`, blueprint `render.yaml`), migrations as a release step, health check
 `/readyz`. Website and demo: Vercel projects rooted at `apps/web` and `apps/demo`. After deploying, add the Vercel
